@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply antialiased text-slate-900 bg-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-slate-700/30;
+  }
+
+  .alpha-link {
+    @apply relative inline-flex items-center gap-2 px-3 py-1.5 rounded-lg transition-all duration-200 text-slate-600 font-medium;
+  }
+
+  .alpha-link:hover {
+    @apply bg-emerald-500/10 text-emerald-600;
+  }
+
+  .alpha-link-active {
+    @apply bg-emerald-500/10 text-emerald-600 font-bold;
+  }
+
+  .eye-catcher-link {
+    @apply relative inline-flex items-center gap-1 font-bold text-slate-900 px-3 py-1 rounded-lg transition-all duration-200;
+  }
+
+  .eye-catcher-link:hover {
+    @apply bg-emerald-500/10 text-emerald-600;
+  }
+
+  .nav-item-active {
+    @apply relative text-emerald-600 font-semibold bg-emerald-50 px-4 py-2 rounded-full;
+  }
+
+  .btn-hover {
+    @apply relative transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden;
+    @apply hover:shadow-xl hover:shadow-emerald-500/30;
+  }
+
+  .btn-hover::before {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
+  }
+
+  .btn-hover:hover::before {
+    @apply left-full;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
